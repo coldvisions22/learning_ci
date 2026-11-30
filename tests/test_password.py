@@ -29,3 +29,13 @@ def test_common_password():
 )
 def test_missing_character_class(password, problem):
     assert problem in check_password(password)
+
+@pytest.mark.parametrize("password", ["Str0ng!!!Passw0rd", "Paaassw0rd!Str0ng", "Str0ng!Pass1111"])
+def test_repeated_characters(password):
+    assert "3 одинаковых символа подряд" in check_password(password)
+
+
+def test_two_repeats_are_ok():
+    assert "3 одинаковых символа подряд" not in check_password("Str0ng!!Passw0rd")
+
+
